@@ -12,8 +12,6 @@
             --card-bg: #ffffff;
             --pill-start: #1c9ed6;
             --pill-end: #0f62a3;
-            --cta-start: #1cb5e0;
-            --cta-end: #1464a5;
             --text-main: #1b2741;
             --muted: #55627a;
             --dot: #d7dfef;
@@ -110,7 +108,7 @@
             background: var(--card-bg);
             color: var(--text-main);
             border-radius: 28px;
-            padding: 26px 26px 32px;
+            padding: 64px 26px 32px;
             box-shadow: 0 20px 60px rgba(5, 21, 46, 0.18);
             position: relative;
             overflow: hidden;
@@ -132,10 +130,37 @@
             font-size: 13px;
             letter-spacing: 0.8px;
             text-transform: uppercase;
+            text-align: center;
+            line-height: 1.2;
+            max-width: calc(100% - 32px);
+        }
+
+        .product-thumb {
+            width: 88px;
+            height: 88px;
+            margin: 10px auto 6px;
+            border-radius: 18px;
+            background: #eaf2fb;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-thumb.fallback {
+            background: linear-gradient(135deg, var(--pill-start), var(--pill-end));
+            color: #f7fbff;
+            font-weight: 700;
+            font-size: 26px;
         }
 
         .price {
-            margin-top: 30px;
+            margin-top: 6px;
             font-size: 40px;
             font-weight: 700;
             text-align: center;
@@ -213,25 +238,9 @@
             transform: rotate(-45deg);
         }
 
-        .cta {
-            margin-top: 16px;
-            padding: 12px 14px;
-            border-radius: 999px;
-            border: none;
-            background: linear-gradient(120deg, var(--cta-start), var(--cta-end));
-            color: #f7fbff;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            cursor: pointer;
-            text-transform: uppercase;
-        }
-
-        .cta:hover {
-            filter: brightness(1.05);
-        }
-
-        .cta:active {
-            transform: translateY(1px);
+        .icon.info {
+            border: 2px solid var(--dot);
+            background: var(--dot);
         }
 
         @media (max-width: 700px) {
@@ -250,6 +259,42 @@
                 top: 10px;
             }
         }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 26px 12px 50px;
+                align-items: flex-start;
+            }
+
+            header {
+                margin-bottom: 26px;
+            }
+
+            .hero-title {
+                font-size: 30px;
+                text-align: left;
+            }
+
+            .pricing-grid {
+                gap: 14px;
+            }
+
+            .card {
+                padding: 52px 20px 26px;
+                border-radius: 22px;
+            }
+
+            .price {
+                margin-top: 12px;
+                font-size: 34px;
+            }
+
+            .pill {
+                font-size: 12px;
+                padding: 8px 14px;
+                max-width: calc(100% - 24px);
+            }
+        }
     </style>
 </head>
 
@@ -259,119 +304,113 @@
 
         <h1 class="hero-title">Pricing Table</h1>
 
-        <section class="pricing-grid">
-            <article class="card">
-                <div class="pill">Mogiana 20L </div>
-                <div class="price">R$ 17,00</div>
-                <div class="divider"></div>
-                <ul class="feature-list">
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Cartão: 18,00</li>
-                    <!-- <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Sample Text Here</li>
-                    <li class="feature-item"><span class="icon cross" aria-hidden="true"></span>Text Here</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Your Sample Text Here
-                    </li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Your Text Here</li>
-                    <li class="feature-item"><span class="icon cross" aria-hidden="true"></span>Your Text Input</li> -->
-                </ul>
-
-            </article>
-
-            <article class="card">
-                <div class="pill">Cristal 20L</div>
-                <div class="price">R$ 13,00</div>
-                <div class="divider"></div>
-                <ul class="feature-list">
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Cartão: R$ 14,00</li>
-                    <!-- <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Sample Text Here</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Text Here</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Your Sample Text Here</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Your Text Here</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Your Text Input</li> -->
-                </ul>
-
-            </article>
-            <article class="card">
-                <div class="pill">Caixa de copos</div>
-                <div class="price">R$ 45,00</div>
-                <div class="divider"></div>
-                <ul class="feature-list">
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Cartão: R$ 46,00</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>34 unidades</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>210 ml</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Marca: Mogina</li>
-                </ul>
-
-            </article>
-
-            <article class="card">
-                <div class="pill">Fardo de água mineral</div>
-                <div class="price">R$ 18,00</div>
-                <div class="divider"></div>
-                <ul class="feature-list">
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Cartão: R$ 46,00</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>12 unidades</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>550 ml</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Marca: Mogina</li>
-                </ul>
-
-            </article>
-
-            <article class="card">
-                <div class="pill">Bella Bomba</div>
-                <div class="price">R$ 45,00</div>
-                <div class="divider"></div>
-                <ul class="feature-list">
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Cartão: R$ 55,00</li>
-                    <!-- <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Sample Text Here</li>
-                    <li class="feature-item"><span class="icon cross" aria-hidden="true"></span>Text Here</li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Your Sample Text Here
-                    </li>
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Your Text Here</li>
-                    <li class="feature-item"><span class="icon cross" aria-hidden="true"></span>Your Text Input</li> -->
-                </ul>
-
-            </article>
-            <article class="card">
-                <div class="pill">Galão Completo Mogiana</div>
-                <div class="price">R$ 55,00</div>
-                <div class="divider"></div>
-                <ul class="feature-list">
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Cartão: R$ 60,00</li>
-                </ul>
-
-            </article>
-            <article class="card">
-                <div class="pill">Galão Completo Cristal</div>
-                <div class="price">R$ 40,00</div>
-                <div class="divider"></div>
-                <ul class="feature-list">
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Cartão: R$ 45,00</li>
-                </ul>
-
-
-                <article class="card">
-                    <div class="pill">Suporte</div>
-                    <div class="price">R$ 27,00</div>
-                    <div class="divider"></div>
-                    <ul class="feature-list">
-                        <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Cartão: R$ 35,00
-                        </li>
-                    </ul>
-
-                </article>
-
-            </article>
-            <article class="card">
-                <div class="pill">Troneira para suporte</div>
-                <div class="price">R$ 5,00</div>
-                <div class="divider"></div>
-                <ul class="feature-list">
-                    <li class="feature-item"><span class="icon check" aria-hidden="true"></span>Cartão: R$ 10,00</li>
-                </ul>
-
-            </article>
-        </section>
+        <section class="pricing-grid" id="pricing-grid"></section>
     </div>
+
+    <script>
+        const products = [
+            {
+                title: "Mogiana 20L",
+                price: "R$ 17,00",
+                features: [
+                    { icon: "check", text: "Cartão: R$ 18,00" }
+                ]
+            },
+            {
+                title: "Cristal 20L",
+                price: "R$ 13,00",
+                features: [
+                    { icon: "check", text: "Cartão: R$ 14,00" }
+                ]
+            },
+            {
+                title: "Caixa de copos",
+                price: "R$ 45,00",
+                image: "",
+                features: [
+                    { icon: "check", text: "Cartão: R$ 46,00" },
+                    { icon: "check", text: "34 unidades" },
+                    { icon: "check", text: "210 ml" },
+                    { icon: "check", text: "Marca: Mogiana" }
+                ]
+            },
+            {
+                title: "Fardo de água mineral",
+                price: "R$ 18,00",
+                features: [
+                    { icon: "check", text: "Cartão: R$ 46,00" },
+                    { icon: "check", text: "12 unidades" },
+                    { icon: "check", text: "550 ml" },
+                    { icon: "check", text: "Marca: Mogiana" }
+                ]
+            },
+            {
+                title: "Bella Bomba",
+                price: "R$ 45,00",
+                features: [
+                    { icon: "check", text: "Cartão: R$ 55,00" }
+                ]
+            },
+            {
+                title: "Galão Completo Mogiana",
+                price: "R$ 55,00",
+                features: [
+                    { icon: "check", text: "Cartão: R$ 60,00" }
+                ]
+            },
+            {
+                title: "Galão Completo Cristal",
+                price: "R$ 40,00",
+                features: [
+                    { icon: "check", text: "Cartão: R$ 45,00" }
+                ]
+            },
+            {
+                title: "Suporte",
+                price: "R$ 27,00",
+                features: [
+                    { icon: "check", text: "Cartão: R$ 35,00" }
+                ]
+            },
+            {
+                title: "Torneira para suporte",
+                price: "R$ 5,00",
+                features: [
+                    { icon: "check", text: "Cartão: R$ 10,00" }
+                ]
+            }
+        ];
+
+        const grid = document.getElementById("pricing-grid");
+
+        products.forEach((item) => {
+            const card = document.createElement("article");
+            card.className = "card";
+
+            const firstLetter = (item.title || "").trim().charAt(0).toUpperCase() || "?";
+            const thumb = item.image
+                ? `<div class="product-thumb"><img src="${item.image}" alt="${item.title || "Produto"}"></div>`
+                : `<div class="product-thumb fallback">${firstLetter}</div>`;
+
+            const featureItems = item.features.map(feature => `
+                <li class="feature-item">
+                    <span class="icon ${feature.icon || "info"}" aria-hidden="true"></span>${feature.text}
+                </li>
+            `).join("");
+
+            card.innerHTML = `
+                <div class="pill">${item.badge || item.title}</div>
+                ${thumb}
+                <div class="price">${item.price}</div>
+                <div class="divider"></div>
+                <ul class="feature-list">
+                    ${featureItems}
+                </ul>
+            `;
+
+            grid.appendChild(card);
+        });
+    </script>
 </body>
 
 </html>
